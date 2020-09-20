@@ -15,6 +15,8 @@ This error is most likely caused by a too small memory error for lock objects (m
 [BerkeleyDB]
 
 MaxLockers=100
-MaxLocks=5
-MaxLockObjects=5
+MaxLocks=5000
+MaxLockObjects=5000
 ```
+
+In most cases the values for `MaxLocks` and `MaxLockObjects` needs to be increased.
