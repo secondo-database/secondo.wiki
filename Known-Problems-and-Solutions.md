@@ -1,6 +1,3 @@
-# Known Problems and Solutions
-
-
 ## E_SMI_BDB sysErrCode=12 Cannot allocate memory
 
 ```
