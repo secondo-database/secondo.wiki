@@ -1,4 +1,4 @@
-## 24.09.2020 - C++17 in SECONDO
+## 24.09.2020 - C++17
 
 We have changed the used C++ standard in the project to C++17. This means, that you can use these new [language features](https://gcc.gnu.org/projects/cxx-status.html#cxx17) in your code. Please note, you have to run `make clean` to re-build the complete project.
 
