@@ -24,7 +24,7 @@ In most cases the values for `MaxLocks` and `MaxLockObjects` needs to be increas
 
 ## Readline Support (History) is not available
 
-SECONDO contains a history function (arrow up and down, search for history entries). This function is only available, if SECONDO was complied with readline support. To check if the readline support is available on your system, please execute `export | grep readline`. If `readline` is set to false, change this value in your `.secondorc`, open a new shell and execute:
+SECONDO contains a history function (arrow up and down, search for history entries). This function is only available if SECONDO was complied with readline support. To check if the readline support is available on your system, please execute `export | grep readline`. If `readline` is set to false, change this value in your `.secondorc`, open a new shell and execute:
 
 ```shell
 cd $SECONDO_BUILD_DIR
