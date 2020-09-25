@@ -41,3 +41,12 @@ This error indicates, that you are using an outdated version of Bison. Please en
 ## Compile error ''register' storage class specifier is deprecated and incompatible with C++17'
 
 This error indicates, that you are using an outdated version of Flex. Please ensure that you have updated your [project dependencies](http://dna.fernuni-hagen.de/Secondo.html/content_install.html). At least Bison 2.6.3 is required to build the project.
+
+## Compile error 'undefined reference to `TempRelation::BasicType\[abi:cxx11\]()'
+
+A part of the project was built with an older C++ standard, another part with the C++17 standard (`-std=c++17`). The liker is unable to link these files. Please update your SECONDO to the most recent version and run:
+
+```bash
+make clean
+make
+```
