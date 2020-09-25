@@ -4,7 +4,7 @@ We have changed the used C++ standard in the project to C++17. This means, that 
 
 ## 23.09.2020 - Removal of the '-D_GLIBCPP_DEPRECATED' compiler flag
 
-Until now, SECONDO was built with the flag `-D_GLIBCPP_DEPRECATED` to get access to some deprecated functions in the glibc. The code-base was updated and these functions not used anymore. Therefore, the compiler flag was removed.
+Until now, SECONDO was built with the flag `-D_GLIBCPP_DEPRECATED` to get access to some deprecated functions in the glibc. The code-base was updated and these functions are not used anymore. Therefore, the compiler flag was removed.
 
 ## 22.09.2020 - Build-Server is upgraded to openSUSE Leap 15.2 
 
