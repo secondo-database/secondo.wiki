@@ -2,6 +2,10 @@
 
 We have changed the used C++ standard in the project to C++17. This means, that you can use these new [language features](https://gcc.gnu.org/projects/cxx-status.html#cxx17) in your code. Please note, you have to run `make clean` to re-build the complete project.
 
+## 23.09.2020 - Removal of the '-D_GLIBCPP_DEPRECATED' compiler flag
+
+Until now, SECONDO was built with the flag `-D_GLIBCPP_DEPRECATED` to get access to some deprecated function in the glibc. The code-base was updated and these functions not used anymore. Therefore, the compiler flag was removed.
+
 ## 22.09.2020 - Build-Server is upgraded to openSUSE Leap 15.2 
 
 We have successfully upgraded the build- and CVS-server to openSUSE Leap 15.2; the system is now up and running.
