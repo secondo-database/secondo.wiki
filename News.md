@@ -1,3 +1,7 @@
+## 01.10.2020 - Bison 3.0 deprecation warnings
+
+All Bison 3.0 deprecation warnings (`warning: deprecated directive`) are fixed in the current version of the software. 
+
 ## 24.09.2020 - C++17
 
 We have changed the used C++ standard in the project to C++17. This means, that you can use these new [language features](https://gcc.gnu.org/projects/cxx-status.html#cxx17) in your code. Please note, you have to run `make clean` to re-build the complete project.
