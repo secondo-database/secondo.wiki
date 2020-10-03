@@ -50,3 +50,7 @@ A part of the project was built with an older C++ standard, another part with th
 make clean
 make
 ```
+
+## Compile warning '*.dep: No such file or directory'
+
+This message was shown when the dependency files could not be loaded by `make`. This happens when the code is complied for the first time or a `make clean` was performed. This warning can be ignored and is also fixed in the current development version.
