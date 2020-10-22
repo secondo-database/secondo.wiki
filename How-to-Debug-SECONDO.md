@@ -1,1 +1,139 @@
-This page shows how SECONDO can be debugged
+This page shows how SECONDO can be debugged after a crash. The examples on this page are illustrated by using the `faultcrash` operator which is part of the AuxiliaryAlgebra. This operator forwards a stream of tuples and crases the system with a certain probability. This operator is primarly used to in SECONDO to demonstrate the error recovery capability of the distributed algebras. For example, the query `query plz feed faultcrash[100] count` crashes the system with a probability of 1%.
+
+# Stacktrace generated after crash
+
+```
+$ ./SecondoTTYBDB
+
+[...]
+
+Secondo => query plz feed faultcrash[100] count;
+command 
+'query plz feed faultcrash[100] count'
+started at: Thu Oct 22 08:31:50 2020
+
+noMemoryOperators = 0
+perOperator = 0
+
+ Generating stack trace ... 
+ ************ BEGIN STACKTRACE ************
+No stacktrace output file defined, dumping stacktrace to stdout
+./SecondoBDB(_ZN7WinUnix10stacktraceEPKcS1_+0x6d)[0x55d4f31ca5b1]
+./SecondoBDB(_ZN11Application20AbortOnSignalHandlerEi+0xf8)[0x55d4f31c1860]
+/lib/x86_64-linux-gnu/libc.so.6(+0x3efd0)[0x7fc65d4bcfd0]
+./SecondoBDB(_ZN9auxiliary14FaultLocalInfoILNS_9CrashTypeE0EE12forwardTupleEv+0x4f)[0x55d4f425dc6b]
+./SecondoBDB(_ZN9auxiliary11InjectFaultILNS_9CrashTypeE0EEEiP4WordRS2_iS4_Pv+0xfe)[0x55d4f425d944]
+./SecondoBDB(_ZN14QueryProcessor4EvalEPvR4Wordi+0xe33)[0x55d4f31f71f3]
+./SecondoBDB(_ZN14QueryProcessor7RequestEPvR4Word+0x62)[0x55d4f31f794c]
+./SecondoBDB(_Z12TCountStreamP4WordRS_iS1_Pv+0xcf)[0x55d4f335e1a0]
+./SecondoBDB(_ZN14QueryProcessor4EvalEPvR4Wordi+0xe33)[0x55d4f31f71f3]
+./SecondoBDB(_ZN14QueryProcessor5EvalPEPvR4Wordi+0xea)[0x55d4f31f5fb2]
+./SecondoBDB(_ZN19SecondoInterfaceTTY13Command_QueryEmRmRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb+0x3cc)[0x55d4f3120ebe]
+./SecondoBDB(_ZN19SecondoInterfaceTTY7SecondoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmibbRmRiS9_RS5_S7_b+0x5100)[0x55d4f311d30a]
+./SecondoBDB(_ZN10SecondoTTY11CallSecondoEv+0x34f)[0x55d4f3178399]
+./SecondoBDB(_ZN10SecondoTTY12CallSecondo2Ev+0x2c)[0x55d4f317875e]
+./SecondoBDB(_ZN10SecondoTTY14ProcessCommandEv+0x75c)[0x55d4f317774e]
+./SecondoBDB(_ZN10SecondoTTY15ProcessCommandsEbb+0x9d)[0x55d4f3177d2f]
+./SecondoBDB(_ZN10SecondoTTY7ExecuteEv+0x3d3)[0x55d4f3178cbb]
+./SecondoBDB(_Z14SecondoTTYModeRK12TTYParameter+0x2cf)[0x55d4f3179400]
+./SecondoBDB(main+0x1f6)[0x55d4f3175314]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xe7)[0x7fc65d49fb97]
+./SecondoBDB(_start+0x2a)[0x55d4f3114cfa]
+```
+
+# Using Valgrind
+
+```
+$ ./SecondoTTYBDB  --valgrind
+
+[...]
+
+Secondo => query plz feed faultcrash[100] count;
+command 
+'query plz feed faultcrash[100] count'
+started at: Thu Oct 22 08:37:25 2020
+
+
+noMemoryOperators = 0
+perOperator = 0
+
+ Generating stack trace ... 
+ ************ BEGIN STACKTRACE ************
+Writing stacktrace to: /tmp/tmp.Wavv1YsUFd
+
+ *********** END STACKTRACE **********************
+
+*** Signal SIGFPE (8) caught! Calling default signal handler ...
+==14132== 
+==14132== Process terminating with default action of signal 8 (SIGFPE)
+==14132==    at 0x5EA2715: raise (raise.c:46)
+==14132==    by 0x139C8AF: Application::AbortOnSignalHandler(int) (Application.cpp:311)
+==14132==    by 0x81A2FCF: ??? (in /lib/x86_64-linux-gnu/libc-2.27.so)
+==14132==    by 0x2438C5F: auxiliary::FaultLocalInfo<(auxiliary::CrashType)0>::forwardTuple() (AuxiliaryAlgebra.cpp:373)
+==14132==    by 0x2438943: int auxiliary::InjectFault<(auxiliary::CrashType)0>(Word*, Word&, int, Word&, void*) (AuxiliaryAlgebra.cpp:420)
+==14132==    by 0x13D21F2: QueryProcessor::Eval(void*, Word&, int) (QueryProcessor.cpp:4491)
+==14132==    by 0x13D294B: QueryProcessor::Request(void*, Word&) (QueryProcessor.cpp:4689)
+==14132==    by 0x153919F: TCountStream(Word*, Word&, int, Word&, void*) (RelationAlgebra.cpp:2095)
+==14132==    by 0x13D21F2: QueryProcessor::Eval(void*, Word&, int) (QueryProcessor.cpp:4491)
+==14132==    by 0x13D0FB1: QueryProcessor::EvalP(void*, Word&, int) (QueryProcessor.cpp:4143)
+==14132==    by 0x12FBEBD: SecondoInterfaceTTY::Command_Query(unsigned long, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool) (SecondoInterfaceTTY.cpp:1915)
+==14132==    by 0x12F8309: SecondoInterfaceTTY::Secondo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int, bool, bool, unsigned long&, int&, int&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) (SecondoInterfaceTTY.cpp:1555)
+==14132==    by 0x1353398: SecondoTTY::CallSecondo() (SecondoTTY.cpp:577)
+==14132==    by 0x135375D: SecondoTTY::CallSecondo2() (SecondoTTY.cpp:629)
+==14132==    by 0x135274D: SecondoTTY::ProcessCommand() (SecondoTTY.cpp:422)
+==14132==    by 0x1352D2E: SecondoTTY::ProcessCommands(bool, bool) (SecondoTTY.cpp:481)
+==14132==    by 0x1353CBA: SecondoTTY::Execute() (SecondoTTY.cpp:721)
+==14132==    by 0x13543FF: SecondoTTYMode(TTYParameter const&) (SecondoTTY.cpp:880)
+==14132==    by 0x1350313: main (MainTTY.cpp:164)
+==14132== 
+==14132== HEAP SUMMARY:
+==14132==     in use at exit: 38,668,949 bytes in 57,824 blocks
+==14132==   total heap usage: 241,221 allocs, 183,397 frees, 170,810,525 bytes allocated
+==14132== 
+```
+
+# Using the GNU Debugger (GDB) and core files
+```
+$ ulimit -c unlimited
+$ ./SecondoTTYBDB
+
+[...]
+
+Secondo => query plz feed faultcrash[100] count;
+
+*** Signal SIGFPE (8) caught! Calling default signal handler ...
+
+./SecondoTTYBDB: line 34: 14367 Floating point exception(core dumped) $runner $*
+
+$ ls -l core
+-rw------- 1 nidzwetzki nidzwetzki 51212288 Okt 22 08:41 core
+
+$ gdb SecondoBDB core
+[...]
+Core was generated by `./SecondoBDB'.
+Program terminated with signal SIGFPE, Arithmetic exception.
+#0  0x000055e1bfb17c6b in auxiliary::FaultLocalInfo<(auxiliary::CrashType)0>::forwardTuple (this=0x55e1c210c280) at AuxiliaryAlgebra.cpp:376
+376	             int res = 10 / 0;
+[Current thread is 1 (Thread 0x7f6b742f37c0 (LWP 14367))]
+(gdb) bt
+#0  0x000055e1bfb17c6b in auxiliary::FaultLocalInfo<(auxiliary::CrashType)0>::forwardTuple (this=0x55e1c210c280) at AuxiliaryAlgebra.cpp:376
+#1  0x000055e1bfb17944 in auxiliary::InjectFault<(auxiliary::CrashType)0> (args=0x55e1c2413430, result=..., message=2, local=..., s=0x55e1c24133f0)
+    at AuxiliaryAlgebra.cpp:420
+#2  0x000055e1beab11f3 in QueryProcessor::Eval (this=0x55e1c1ec96c0, node=0x55e1c24133f0, result=..., message=2) at QueryProcessor.cpp:4491
+#3  0x000055e1beab194c in QueryProcessor::Request (this=0x55e1c1ec96c0, s=0x55e1c24133f0, result=...) at QueryProcessor.cpp:4689
+#4  0x000055e1bec181a0 in TCountStream (args=0x55e1c24129c0, result=..., message=1, local=..., s=0x55e1c2412980) at RelationAlgebra.cpp:2095
+#5  0x000055e1beab11f3 in QueryProcessor::Eval (this=0x55e1c1ec96c0, node=0x55e1c2412980, result=..., message=1) at QueryProcessor.cpp:4491
+#6  0x000055e1beaaffb2 in QueryProcessor::EvalP (this=0x55e1c1ec96c0, node=0x55e1c2412980, result=..., message=1) at QueryProcessor.cpp:4143
+#7  0x000055e1be9daebe in SecondoInterfaceTTY::Command_Query (this=0x55e1c1ebce00, list=5, resultList=@0x7ffe4780a658: 0, errorMessage="", autoTransaction=true)
+    at SecondoInterfaceTTY.cpp:1915
+#8  0x000055e1be9d730a in SecondoInterfaceTTY::Secondo (this=0x55e1c1ebce00, commandText="query plz feed faultcrash[100] count", commandLE=0, commandLevel=1, 
+    commandAsText=false, resultAsText=false, resultList=@0x7ffe4780a658: 0, errorCode=@0x55e1c1e56948: 0, errorPos=@0x7ffe4780a644: 0, errorMessage="", 
+    resultFileName="SecondoResult", isApplicationLevelCommand=true) at SecondoInterfaceTTY.cpp:1555
+#9  0x000055e1bea32399 in SecondoTTY::CallSecondo (this=0x55e1c1e56730) at SecondoTTY.cpp:577
+#10 0x000055e1bea3275e in SecondoTTY::CallSecondo2 (this=0x55e1c1e56730) at SecondoTTY.cpp:629
+#11 0x000055e1bea3174e in SecondoTTY::ProcessCommand (this=0x55e1c1e56730) at SecondoTTY.cpp:422
+#12 0x000055e1bea31d2f in SecondoTTY::ProcessCommands (this=0x55e1c1e56730, stopOnError=false, isPD=false) at SecondoTTY.cpp:481
+#13 0x000055e1bea32cbb in SecondoTTY::Execute (this=0x55e1c1e56730) at SecondoTTY.cpp:721
+#14 0x000055e1bea33400 in SecondoTTYMode (tp=...) at SecondoTTY.cpp:880
+#15 0x000055e1bea2f314 in main (argc=1, argv=0x7ffe4780b4e8) at MainTTY.cpp:164
+```
