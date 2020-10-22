@@ -121,7 +121,7 @@ This stacktrace contains more or less the same entries as the stacktrace of the 
 
 
 # Using the GNU Debugger (GDB) and Core Dumps
-To overcome the slowdown that Valgrind introduces, the [GNU debugger](https://www.gnu.org/software/gdb/) can be used together with [core dumps](https://en.wikipedia.org/wiki/Core_dump). Core dumps are generated on Unix systems after a software crashes. The core dumps contain the memory image of the crashed software; the call stack is a part of this memory image. On most Unix systems, core files not written as default to disk after a software crashes to save memory. To store these files on disk, the command `ulimit -c unlimited` has to be executed. This sets the maximal the size of core dumps `-c` to an `unlimited` amount of bytes. After the command is called, the core dumps of all programs that are started from this shell are written to disk. 
+To overcome the slowdown that Valgrind introduces, the [GNU debugger](https://www.gnu.org/software/gdb/) can be used together with [core dumps](https://en.wikipedia.org/wiki/Core_dump). Core dumps are generated on Unix systems after a software crashes. The core dumps contain the memory image of the crashed software; the call stack is a part of this memory image. To save disk space, most Unix systems don't generate core dumps per default. To store these files on disk, the command `ulimit -c unlimited` has to be executed. This sets the maximal the size of core dumps `-c` to an `unlimited` amount of bytes. After the command is called, the core dumps of all programs that are started from this shell are written to disk. 
 
 ```
 $ ulimit -c unlimited
