@@ -143,7 +143,7 @@ $ ls -l core
 -rw------- 1 nidzwetzki nidzwetzki 51212288 Okt 22 08:41 core
 ```
 
-This file can now be loaded into the GNU Debugger (gdb). In addition, the path to the binary file that has generated this core dump has to be provided. In most cases, this is `SecondoBDB`. However, when a problem in the server component of SECONDO has caused the crash, the appropriate binary (e.g., `SecondoListener`) has to be provided as parameter.
+This file can now be loaded into the GNU Debugger (gdb). In addition, the path to the binary file that has generated this core dump has to be provided. In most cases, this is `SecondoBDB`. However, when a problem in the server component of SECONDO has caused the crash, the appropriate binary (e.g., `SecondoListener`) has to be provided as a parameter.
 
 ```
 $ gdb SecondoBDB core
