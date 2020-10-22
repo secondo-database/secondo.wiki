@@ -155,7 +155,7 @@ Program terminated with signal SIGFPE, Arithmetic exception.
 [Current thread is 1 (Thread 0x7f6b742f37c0 (LWP 14367))]
 ```
 
-After the core dump has been processed by `gdb`, two important information can be seen: (1) The method `forwardTuple` is shown together with the file and line number `AuxiliaryAlgebra.cpp:376` that has caused the crash, and (2) the line of code that has caused the crash (int res = 10 / 0;) is also shown. This line executes a division by 0 and is the source of the `Floating Point Exception`, which crashes SECONDO. 
+After the core dump has been processed by `gdb`, two important information can be seen: (1) the method `forwardTuple` is shown together with the file and line number `AuxiliaryAlgebra.cpp:376` that has caused the crash, and (2) the line of code that has caused the crash (int res = 10 / 0;) is also shown. This line executes a division by 0 and is the source of the `Floating Point Exception`, which crashes SECONDO. 
 
 GDB provides a lot of [useful commands](https://sourceware.org/gdb/current/onlinedocs/gdb/index.html). For example, the command `bt` (short for back trace) dumps the complete stack trace. 
 
