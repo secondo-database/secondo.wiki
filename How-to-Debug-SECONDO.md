@@ -1,4 +1,4 @@
-This page shows how SECONDO can be debugged after a crash. The examples on this page are using the `faultcrash` operator, which is part of the `AuxiliaryAlgebra`. This operator forwards a stream of tuples and crashes the system with a certain probability. This operator is primarily used in SECONDO to demonstrate the error recovery capability of the distributed algebras. For example, the query `query plz feed faultcrash[100] count` crashes the system with a probability of (1/100) = 1% per forwarded tuple.
+This page shows how a crash of SECONDO can be analyzed. The examples on this page are using the `faultcrash` operator, which is part of the `AuxiliaryAlgebra`. This operator forwards a stream of tuples and crashes the system with a certain probability. This operator is primarily used in SECONDO to demonstrate the error recovery capability of the distributed algebras. For example, the query `query plz feed faultcrash[100] count` crashes the system with a probability of (1/100) = 1% per forwarded tuple.
 
 # Stacktrace Generated After Crash
 
