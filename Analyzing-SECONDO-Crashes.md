@@ -56,7 +56,7 @@ It can also be seen that SECONDO has crashed with a `Floating Point Exception` (
 
 # Using Valgrind
 
-[Valgrind](https://valgrind.org/) is a tool to profile and debug C and C++ software. It allows us to detect memory leaks and also shows debug data when the software crashes. SECONDO automatically calls Valgrind when the option `--valgrind` is provided. The drawback is that the software performs many checks, which causes some overhead during the execution of SECONDO and slows down the execution.
+[Valgrind](https://valgrind.org/) is a tool to profile and debug C and C++ software. It allows us to detect memory leaks and also shows debug data when software crashes. SECONDO automatically calls Valgrind when the option `--valgrind` is provided. A drawback is that Valgrind performs many checks, which causes some overhead during the execution of SECONDO and significantly slows down the execution.
 
 ```
 $ ./SecondoTTYBDB  --valgrind
