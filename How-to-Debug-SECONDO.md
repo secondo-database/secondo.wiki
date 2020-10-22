@@ -181,4 +181,4 @@ GDB provides a lot of [usefull commands](https://sourceware.org/gdb/current/onli
 #15 0x000055e1bea2f314 in main (argc=1, argv=0x7ffe4780b4e8) at MainTTY.cpp:164
 ```
 
-Don't forget to delete the core file after the examination of the crash is done. This saves space and allows SECONDO to generate a new core dump on the next crash. In the core file is not generated on a Linux system after a crash, have a look at the file `/proc/sys/kernel/core_pattern` (e.g., `cat /proc/sys/kernel/core_pattern´). Some Distributions store the core dumps in other directories, append the process id (e.g., core.12345), or forward the core dumps to a crash handler software. 
+Don't forget to delete the core file after the examination of the crash is done. This saves space and allows SECONDO to generate a new core dump on the next crash. In the core file is not generated on a Linux system after a crash, have a look at the file `/proc/sys/kernel/core_pattern` (e.g., `cat /proc/sys/kernel/core_pattern`). Some Distributions store the core dumps in other directories, append the process id (e.g., `core.12345`), or forward the core dumps to a crash handler software. 
