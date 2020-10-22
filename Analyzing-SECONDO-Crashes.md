@@ -48,7 +48,7 @@ No stacktrace output file defined, dumping stacktrace to stdout
 *** Signal SIGFPE (8) caught! Calling default signal handler ...
 ```
 
-**Note:** A stacktrace has to be read from the bottom up. On the bottom you will find the entry point in the application whereas on the top are the most recent called functions. 
+**Note:** A stacktrace has to be read from the bottom up. On the bottom you will find the entry point in the application whereas on the top are the most recent called functions and methods. 
 
 In the example, the first three entries are the most important ones. `ZN7WinUnix10stacktraceEPKcS1_+0x6d` shows that the `stacktrace` method of the class `WinUnix` was run as the last method. Before this method was called, the `AbortOnSignalHandler` method of the class `Application` was called (`_ZN11Application20AbortOnSignalHandlerEi+0xf8`). The third entry on the stack is the most important one:  `_ZN9auxiliary14FaultLocalInfoILNS_9CrashTypeE0EE12forwardTupleEv+0x4f`. It can be seen that the `forwardTuple` method of a class called `auxiliary` was called before the crash handler was executed. This is exactly the method of the `faultcrash` operator in the `AuxiliaryAlgebra`. In the next examples, the exact line number is determined where the crash has occurred.
 
