@@ -6,4 +6,4 @@ The following sub-pages do exist at the moment:
 
 * [Known Problems and Solutions](https://github.com/secondo-database/secondo/wiki/Known-Problems-and-Solutions)
 
-* [How to Debug SECONDO](https://github.com/secondo-database/secondo/wiki/How-to-Debug-SECONDO)
+* [Analyzing SECONDO Crashes](https://github.com/secondo-database/secondo/wiki/Analyzing-SECONDO-Crashes)
