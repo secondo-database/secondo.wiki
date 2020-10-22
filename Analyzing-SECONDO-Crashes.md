@@ -1,10 +1,10 @@
-This page shows how a crash of SECONDO can be analyzed. The examples on this page are using the `faultcrash` operator, which is part of the `AuxiliaryAlgebra`. This operator forwards a stream of tuples and crashes the system with a certain probability. This operator is primarily used in SECONDO to demonstrate the error recovery capability of the distributed algebras. For example, the query `query plz feed faultcrash[100] count` crashes the system with a probability of (1/100) = 1% per forwarded tuple.
+This page shows how a crash of SECONDO can be analyzed. For the demonstration of a crash, the `faultcrash` operator is used, which is part of the `AuxiliaryAlgebra`. This operator forwards a stream of tuples and crashes the system with a certain probability. This operator is primarily used in SECONDO to demonstrate the error recovery capability of the distributed algebras. For example, the query `query plz feed faultcrash[100] count` crashes the system with a probability of (1/100) = 1% per forwarded tuple.
 
 # Stacktrace Generated After Crash
 
 After SECONDO has crashed, a signal handler is called, which tries to dump the current stack. To be more precise: in `Tools/Utilities/Application.cpp`, a signal handler is defined and called on [signals](https://en.wikipedia.org/wiki/Signal_(IPC)#POSIX_signals) like `SIGINT`, `SIGINT`, or `SIGFPE`. 
 
-This is a convenient way to get a first impression of the function where the crash has occurred. In addition, a wrapper script parses the output of the stackstrace and tries to resolve the addresses of the stack to read line numbers. However, this method has two significant drawbacks: (1) when the stack becomes corrupted before the crash occurs, the stacktrace can not be generated, and (2) depending on the used compiler, the generated addresses do not resolve to the real line numbers:
+This is a convenient way to get a first impression of the function where the crash has occurred. In addition, a wrapper script parses the output of the stackstrace and tries to resolve the addresses of the stack to read line numbers. However, this method has two significant drawbacks: (1) when the stack becomes corrupted before the crash occurs, the stacktrace can not be generated (see [#6](../../issues/6)), and (2) depending on the used compiler, the generated addresses do not resolve to the real line numbers:
 
 ```
 $ ./SecondoTTYBDB
