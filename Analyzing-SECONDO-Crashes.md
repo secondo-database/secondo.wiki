@@ -117,7 +117,7 @@ Valgrind produces a more clean stacktrace with line numbers. The stack can be re
 ==14132==    by 0x2438943: int auxiliary::InjectFault<(auxiliary::CrashType)0>(Word*, Word&, int, Word&, void*) (AuxiliaryAlgebra.cpp:420)
 ```
 
-This stacktrace contains more or less the same entries as the stacktrace of the last example. The `AbortOnSignalHandler` of the class `Application` was called before the application crashes. Before that, the forwardTuple method of the class `auxiliary` was executed. This method can be found in the file AuxiliaryAlgebra.cpp in line 373. 
+This stacktrace contains more or less the same entries as the stacktrace of the last example. The `AbortOnSignalHandler` of the class `Application` was called before the application crashes. Before that, the forwardTuple method of the class `auxiliary` was executed. This method can be found in the file `AuxiliaryAlgebra.cpp` in line 373. 
 
 
 # Using the GNU Debugger (GDB) and Core Dumps
