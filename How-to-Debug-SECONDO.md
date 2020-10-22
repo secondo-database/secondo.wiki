@@ -1,0 +1,1 @@
+This page shows how SECONDO can be debugged
