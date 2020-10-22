@@ -118,7 +118,7 @@ Valgrind produces a more clean stacktrace which clear line numbers. The stack ca
 The stacktrace contains more or less the same entries as the stacktrace of the last example. The `AbortOnSignalHandler` of the class `Application` was called before the application crashes. Before that, the forwardTuple method of the class `auxiliary` was executed. This method can be found in the file AuxiliaryAlgebra.cpp in line 420. 
 
 
-# Using the GNU Debugger (GDB) and Core Files
+# Using the GNU Debugger (GDB) and Core Dumps
 To overcome the slowdown that Valgrind introduces, the [GNU debugger](https://www.gnu.org/software/gdb/) can be used together with [core dumps](https://en.wikipedia.org/wiki/Core_dump). Core dumps are generated on Unix systems after a software crashes. The core dumps contain the memory image of the crashed software; the call stack is a part of this memory image. On most Unix systems, core files are not written to disk after a software crashes to save memory. To store these files on disk, the command `ulimit -c unlimited` has to be executed. This sets maximal the size of core dumps `-c` to an `unlimited` amount of bytes. After the command is called, the core dumps of all programs that are started from this shell are written to disk. 
 
 ```
