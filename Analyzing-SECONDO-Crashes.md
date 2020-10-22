@@ -4,7 +4,7 @@ This page shows how a crash of SECONDO can be analyzed. For the demonstration of
 
 After SECONDO has crashed, a signal handler is called, which tries to dump the current stack. To be more precise: in `Tools/Utilities/Application.cpp`, a signal handler is defined and called on [signals](https://en.wikipedia.org/wiki/Signal_(IPC)#POSIX_signals) like `SIGINT`, `SIGINT`, or `SIGFPE`. 
 
-This is a convenient way to get a first impression of the function where the crash has occurred. In addition, a wrapper script (i.e., `bin/SecondoTTYBDB`) parses the output of the stackstrace and tries to resolve the addresses of the stack to read line numbers. However, this method has two significant drawbacks: (1) when the stack becomes corrupted before the crash occurs, the stacktrace can not be generated, and (2) depending on the used compiler, the generated addresses do not resolve to the real line numbers (see [#6](../../issues/6)):
+This is a convenient way to get a first impression of the function where the crash has occurred. A wrapper script (i.e., `bin/SecondoTTYBDB`) parses the output of the stackstrace and tries to resolve the addresses of the stack to read line numbers. However, this method has two significant drawbacks: (1) when the stack becomes corrupted before the crash occurs, the stacktrace can not be generated, and (2) depending on the used compiler, the generated addresses do not resolve to the real line numbers (see [#6](../../issues/6)):
 
 ```
 $ ./SecondoTTYBDB
@@ -48,7 +48,9 @@ No stacktrace output file defined, dumping stacktrace to stdout
 *** Signal SIGFPE (8) caught! Calling default signal handler ...
 ```
 
-A stacktrace is read from top to bottom. On the bottom you find the entry point in the application whereas on the top are the most recent called functions. The first three entries are the most important ones. `ZN7WinUnix10stacktraceEPKcS1_+0x6d` shows that the `stacktrace` method of the class `WinUnix` was run as the last function. Before this function was called, the `AbortOnSignalHanler`method of the class `Application` was called (`_ZN11Application20AbortOnSignalHandlerEi+0xf8`). The third entry on the stack is the most important one:  `_ZN9auxiliary14FaultLocalInfoILNS_9CrashTypeE0EE12forwardTupleEv+0x4f`. It can be seen that the `forwardTuple` method of a class called `auxiliary` was called before the crash handler was executed. This is exactly the function of the `faultcrash` operator in the `AuxiliaryAlgebra`. In the next examples, the exact line number is determined which has caused the crash.
+**Note:** A stacktrace has to be read from the bottom up. On the bottom you find the entry point in the application whereas on the top are the most recent called functions. 
+
+In the example, the first three entries are the most important ones. `ZN7WinUnix10stacktraceEPKcS1_+0x6d` shows that the `stacktrace` method of the class `WinUnix` was run as the last method. Before this method was called, the `AbortOnSignalHanler` method of the class `Application` was called (`_ZN11Application20AbortOnSignalHandlerEi+0xf8`). The third entry on the stack is the most important one:  `_ZN9auxiliary14FaultLocalInfoILNS_9CrashTypeE0EE12forwardTupleEv+0x4f`. It can be seen that the `forwardTuple` method of a class called `auxiliary` was called before the crash handler was executed. This is exactly the method of the `faultcrash` operator in the `AuxiliaryAlgebra`. In the next examples, the exact line number is determined which has caused the crash.
 
 It can also be seen that SECONDO has crashed with a `Floating Point Exception` (SIGFPE).
 
@@ -153,9 +155,9 @@ Program terminated with signal SIGFPE, Arithmetic exception.
 [Current thread is 1 (Thread 0x7f6b742f37c0 (LWP 14367))]
 ```
 
-After the core dump has been processed by gdb, we see to important information: (1) We see the method `forwardTuple` together with the file and line number `AuxiliaryAlgebra.cpp:376` that has caused the crash, and (2) we see the line of code which has caused the crash (int res = 10 / 0;). This line executes a division by 0 and is the source of the `Floating Point Exception` which crashes SECONDO. 
+After the core dump has been processed by `gdb`, we see to important information: (1) We see the method `forwardTuple` together with the file and line number `AuxiliaryAlgebra.cpp:376` that has caused the crash, and (2) we see the line of code which has caused the crash (int res = 10 / 0;). This line executes a division by 0 and is the source of the `Floating Point Exception` which crashes SECONDO. 
 
-GDB provides a lot of [usefull commands](https://sourceware.org/gdb/current/onlinedocs/gdb/index.html). For example, the command `bt` (short for back trace) dumps the complete stack trace. 
+GDB provides a lot of [useful commands](https://sourceware.org/gdb/current/onlinedocs/gdb/index.html). For example, the command `bt` (short for back trace) dumps the complete stack trace. 
 
 ```
 (gdb) bt
@@ -181,4 +183,4 @@ GDB provides a lot of [usefull commands](https://sourceware.org/gdb/current/onli
 #15 0x000055e1bea2f314 in main (argc=1, argv=0x7ffe4780b4e8) at MainTTY.cpp:164
 ```
 
-Don't forget to delete the core file after the examination of the crash is done. This saves space and allows SECONDO to generate a new core dump on the next crash. In the core file is not generated on a Linux system after a crash, have a look at the file `/proc/sys/kernel/core_pattern` (e.g., `cat /proc/sys/kernel/core_pattern`). Some Distributions store the core dumps in other directories, append the process id (i.e., `core.12345`), or forward the core dumps to a crash handler software. 
+**Note:** Don't forget to delete the core file after the examination of the crash is done. This saves space and allows SECONDO to generate a new core dump on the next crash. In the core file is not generated on a Linux system after a crash, have a look at the file `/proc/sys/kernel/core_pattern` (e.g., `cat /proc/sys/kernel/core_pattern`). Some Distributions store the core dumps in other directories, append the process id (i.e., `core.12345`), or forward the core dumps to a crash handler software. 
