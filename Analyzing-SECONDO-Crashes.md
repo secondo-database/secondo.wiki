@@ -4,7 +4,7 @@ This page describes how a crash of SECONDO can be analyzed. For the demonstratio
 
 After SECONDO has crashed, a signal handler is called, which tries to dump the current stack. To be more precise: in `Tools/Utilities/Application.cpp`, a signal handler is defined and called on [signals](https://en.wikipedia.org/wiki/Signal_(IPC)#POSIX_signals) like `SIGINT`, `SIGTERM`, or `SIGFPE`. 
 
-The generated stacktrace is a convenient way to get a first impression which method has caused the crash. A wrapper script (i.e., `bin/SecondoTTYBDB`) parses the output of the stackstrace and tries to resolve the addresses of the stack to line numbers. However, this method has two significant drawbacks: (1) when the stack becomes corrupted before the crash occurs, the stacktrace can not be generated, and (2) depending on the used compiler, the addresses of the output do not resolve to the real line numbers (see [#6](/secondo-database/secondo/issues/6)):
+The generated stacktrace is a convenient way to get a first impression which method has caused the crash. A wrapper script (i.e., `bin/SecondoTTYBDB`) parses the output of the stackstrace and tries to resolve the addresses of the stack to line numbers. However, this method has two significant drawbacks: (1) when the stack becomes corrupted before the crash occurs, the stacktrace can not be generated, and (2) depending on the used compiler options (e.g., `-fPIC` for position independent code), the addresses of the output do not resolve to the real line numbers see [#6](/secondo-database/secondo/issues/6):
 
 ```
 $ ./SecondoTTYBDB
