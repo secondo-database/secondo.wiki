@@ -4,6 +4,8 @@ This page describes how a crash of SECONDO can be analyzed. For the demonstratio
 
 After SECONDO has crashed, a signal handler is called, which tries to dump the current stack. To be more precise: in `Tools/Utilities/Application.cpp`, a signal handler is defined and called on [signals](https://en.wikipedia.org/wiki/Signal_(IPC)#POSIX_signals) like `SIGINT`, `SIGTERM`, or `SIGFPE`. 
 
+## Default Stacktrace
+
 The generated stacktrace is a convenient way to get a first impression which method has caused the crash. A wrapper script (i.e., `bin/SecondoTTYBDB`) parses the output of the stackstrace and tries to resolve the addresses of the stack to line numbers. However, this method has two significant drawbacks: (1) when the stack becomes corrupted before the crash occurs, the stacktrace can not be generated, and (2) depending on the used compiler options (e.g., `-fPIC` for position independent code), the addresses of the output do not resolve to the real line numbers see [#6](/secondo-database/secondo/issues/6):
 
 ```
@@ -53,6 +55,82 @@ No stacktrace output file defined, dumping stacktrace to stdout
 In the example, the first three entries are the most important ones. `ZN7WinUnix10stacktraceEPKcS1_+0x6d` shows that the `stacktrace` method of the class `WinUnix` was run as the last method. Before this method was called, the `AbortOnSignalHandler` method of the class `Application` was called (`_ZN11Application20AbortOnSignalHandlerEi+0xf8`). The third entry on the stack is the most important one:  `_ZN9auxiliary14FaultLocalInfoILNS_9CrashTypeE0EE12forwardTupleEv+0x4f`. It can be seen that the `forwardTuple` method of a class called `auxiliary` was called before the crash handler was executed. This is exactly the method of the `faultcrash` operator in the `AuxiliaryAlgebra`. In the next examples, the exact line number is determined where the crash has occurred.
 
 It can also be seen that SECONDO has crashed with a `Floating Point Exception` (SIGFPE).
+
+## Automatically Decoded Stacktrace
+
+When (1) the tool `addr2line` is installed, (2) SECONDO is started from the script `SecondoTTYBDB`, and (3) the relocation info can be fetched from the linker, the addresses of the stacktrace are mapped to source code lines. This gives a much more clear view of where the crash has occurred. However, this only works in certain environments.
+
+```
+$ ./SecondoTTYBDB
+
+[...]
+
+Secondo => query plz feed faultcrash[100] count;
+command 
+'query plz feed faultcrash[100] count'
+started at: Thu Oct 22 08:31:50 2020
+
+noMemoryOperators = 0
+perOperator = 0
+
+========
+SECONDO has crashed, printing stack trace....
+========
+
+
+
+Binary relocation: 0x55bae030b000
+
+./SecondoBDB(_ZN7WinUnix10stacktraceEPKcS1_S1_+0x74)[0x55bae15d9f08]
+./SecondoBDB(_ZN11Application20AbortOnSignalHandlerEi+0x107)[0x55bae15d12af]
+/lib/x86_64-linux-gnu/libc.so.6(+0x3efd0)[0x7fe36e962fd0]
+./SecondoBDB(_ZN9auxiliary14FaultLocalInfoILNS_9CrashTypeE0EE12forwardTupleEv+0x4f)[0x55bae2682499]
+./SecondoBDB(_ZN9auxiliary11InjectFaultILNS_9CrashTypeE0EEEiP4WordRS2_iS4_Pv+0xfe)[0x55bae2682172]
+./SecondoBDB(_ZN14QueryProcessor4EvalEPvR4Wordi+0xe33)[0x55bae1606bd1]
+./SecondoBDB(_ZN14QueryProcessor7RequestEPvR4Word+0x62)[0x55bae160732a]
+./SecondoBDB(_Z12TCountStreamP4WordRS_iS1_Pv+0xcf)[0x55bae176e168]
+./SecondoBDB(_ZN14QueryProcessor4EvalEPvR4Wordi+0xe33)[0x55bae1606bd1]
+./SecondoBDB(_ZN14QueryProcessor5EvalPEPvR4Wordi+0xea)[0x55bae1605990]
+./SecondoBDB(_ZN19SecondoInterfaceTTY13Command_QueryEmRmRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb+0x3cc)[0x55bae1530ace]
+./SecondoBDB(_ZN19SecondoInterfaceTTY7SecondoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmibbRmRiS9_RS5_S7_b+0x5100)[0x55bae152cf1a]
+./SecondoBDB(_ZN10SecondoTTY11CallSecondoEv+0x34f)[0x55bae1587df1]
+./SecondoBDB(_ZN10SecondoTTY12CallSecondo2Ev+0x2c)[0x55bae15881b6]
+./SecondoBDB(_ZN10SecondoTTY14ProcessCommandEv+0x75c)[0x55bae15871e2]
+./SecondoBDB(_ZN10SecondoTTY15ProcessCommandsEbb+0x9d)[0x55bae15877c3]
+./SecondoBDB(_ZN10SecondoTTY7ExecuteEv+0x3d3)[0x55bae1588713]
+./SecondoBDB(_Z14SecondoTTYModeRK12TTYParameter+0x2cf)[0x55bae1588e1b]
+./SecondoBDB(main+0x1f6)[0x55bae1584da8]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xe7)[0x7fe36e945b97]
+./SecondoBDB(_start+0x2a)[0x55bae152490a]
+
+
+========
+ Trying to decode the stacktrace...
+========
+
+
+WinUnix::stacktrace(char const*, char const*, char const*) at WinUnix.cpp:247
+Application::AbortOnSignalHandler(int) at Application.cpp:330
+?? ??:0
+auxiliary::FaultLocalInfo<(auxiliary::CrashType)0>::forwardTuple() at AuxiliaryAlgebra.cpp:376
+int auxiliary::InjectFault<(auxiliary::CrashType)0>(Word*, Word&, int, Word&, void*) at AuxiliaryAlgebra.cpp:421
+QueryProcessor::Eval(void*, Word&, int) at QueryProcessor.cpp:4491
+QueryProcessor::Request(void*, Word&) at QueryProcessor.cpp:4691
+TCountStream(Word*, Word&, int, Word&, void*) at RelationAlgebra.cpp:2096
+QueryProcessor::Eval(void*, Word&, int) at QueryProcessor.cpp:4491
+QueryProcessor::EvalP(void*, Word&, int) at QueryProcessor.cpp:4151
+SecondoInterfaceTTY::Command_Query(unsigned long, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool) at SecondoInterfaceTTY.cpp:1917
+SecondoInterfaceTTY::Secondo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int, bool, bool, unsigned long&, int&, int&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) at SecondoInterfaceTTY.cpp:1555
+SecondoTTY::CallSecondo() at SecondoTTY.cpp:577 (discriminator 2)
+SecondoTTY::CallSecondo2() at SecondoTTY.cpp:629
+SecondoTTY::ProcessCommand() at SecondoTTY.cpp:423
+SecondoTTY::ProcessCommands(bool, bool) at SecondoTTY.cpp:481
+SecondoTTY::Execute() at SecondoTTY.cpp:721
+SecondoTTYMode(TTYParameter const&) at SecondoTTY.cpp:880
+main at MainTTY.cpp:164
+?? ??:0
+_start at ??:?
+```
 
 # Using Valgrind
 
