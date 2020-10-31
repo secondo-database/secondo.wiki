@@ -58,7 +58,7 @@ It can also be seen that SECONDO has crashed with a `Floating Point Exception` (
 
 ## Automatically Decoded Stacktrace
 
-When (1) the tool `addr2line` is installed, (2) SECONDO is started from the script `SecondoTTYBDB`, and (3) the relocation info can be fetched from the linker, the addresses of the stacktrace are mapped to source code lines. This gives a much more clear view of where the crash has occurred. However, this only works in certain environments.
+When (1) the tool `addr2line` is installed, (2) SECONDO is started from the script `SecondoTTYBDB`, and (3) the relocation info can be fetched from the linker, the addresses of the stacktrace are automatically mapped to source code lines. This gives a much more clear view of where the crash has occurred. However, this only works in certain environments.
 
 ```
 $ ./SecondoTTYBDB
