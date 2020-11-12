@@ -51,6 +51,10 @@ make clean
 make
 ```
 
+## Compile error 'fatal error: libxml/xmlreader.h: No such file or directory'
+
+The _GNOME XML library_ was not found on the system. Please install the library and the needed development files on the system. On Debian/Ubuntu based systems, this can be done be executing `apt-get install libxml2-dev`.
+
 ## Compile warning '*.dep: No such file or directory'
 
 This message was shown when the dependency files could not be loaded by `make`. This happens when the code is complied for the first time or a `make clean` was performed. This warning can be ignored and is also fixed in the current development version.
