@@ -1,1 +1,1 @@
-Wiki of the [SECONDO](http://dna.fernuni-hagen.de/Secondo.html/index.html) project. 
+This is the wiki of the [SECONDO](http://dna.fernuni-hagen.de/Secondo.html/index.html) project. 
