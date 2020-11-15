@@ -1,3 +1,7 @@
+## 15.11.2020 - macOS 11 Big Sur - SECONDO SDK Available
+
+A SDK for macOS 11 (Big Sur) is now [available](http://dna.fernuni-hagen.de/Secondo.html/files/Installation/Mac/Bigsur-Installation-Guide.html) for download.
+
 ## 01.10.2020 - Bison 3.0 deprecation warnings
 
 All Bison 3.0 deprecation warnings (`warning: deprecated directive`) are fixed in the current version of the software. 
