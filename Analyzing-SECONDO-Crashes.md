@@ -139,13 +139,9 @@ In certain situations (e.g., when working with the Distributed Algebra and SECON
 
 To use the tool, copy the stacktrace into a textfile and start the script with the filename as a parameter (e.g., `./decode_stacktrace.sh stacktrace.txt`). Please ensure that a possible `Binary relocation:` is contained in the stacktrace file.
 
+A stacktrace file (e.g., `stacktrace.txt`) should look as follows:
+
 ```
-###
-# The stacktrace file
-###
-
-$ cat stacktrace.txt 
-
 Binary relocation: 0x55a0eaea6000
 
 ./SecondoBDB(_ZN7WinUnix10stacktraceEPKcS1_S1_+0x74)[0x55a0ec18bdc6]
@@ -169,11 +165,11 @@ Binary relocation: 0x55a0eaea6000
 ./SecondoBDB(main+0x1f6)[0x55a0ec136c66]
 /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xe7)[0x7f0df2a8fb97]
 ./SecondoBDB(_start+0x2a)[0x55a0ec0d665a]
+```
 
-###
-# Decode the stacktrace
-###
+This file can be now decoded by calling `decode_stacktrace.sh`:
 
+```
 $ ./decode_stacktrace.sh stacktrace.txt
 
 ========
