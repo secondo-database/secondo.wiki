@@ -132,8 +132,8 @@ main at MainTTY.cpp:164
 _start at ??:?
 ```
 
-## Decode the stacktrace manually
-In certain situations (e.g., when working with the Distributed Algebra and SECONDO workers), only the default stacktrace is contained in the logfile. This stacktrace needs to be decoded manually by the `addr2line` tool and a possible `binary relocation` has to be subtracted first (see the output of the stacktrace). SECONDO ships with the helper script `bin/decode_stacktrace.sh` to ease the calculation and the decoding of the stacktrace. 
+## Decode the Stacktrace Manually
+In certain situations (e.g., when working with the Distributed Algebra and SECONDO workers), only the default stacktrace is contained in a logfile. This stacktrace needs to be decoded manually by the `addr2line` tool and a possible `binary relocation` has to be subtracted first (see the output of the stacktrace). SECONDO ships with the helper script `bin/decode_stacktrace.sh` to ease the calculation and the decoding of the stacktrace. 
 
 **Important:** This only works when the SECONDO binary on the used system is equal to the binary of the crashed SECONDO. Otherwise, the addresses are different in the binary, and wrong line numbers are displayed.
 
@@ -180,11 +180,7 @@ $ ./decode_stacktrace.sh stacktrace.txt
  Trying to decode the stacktrace...
 ========
 
-
 Executing: addr2line --demangle=auto -p -fs -e SecondoBDB 0x12E5DC6 0x12DD16D 0x296D07C06FD0 0x23B620B 0x23B5EE4 0x1312A8F 0x13131E8 0x147A026 0x1312A8F 0x131184E 0x123C81E 0x1238C6A 0x1293CAF 0x1294074 0x12930A0 0x1293681 0x12945D1 0x1294CD9 0x1290C66 0x296D07BE9B97 0x123065A
-
-
-
 
 WinUnix::stacktrace(char const*, char const*, char const*) at WinUnix.cpp:247
 Application::AbortOnSignalHandler(int) at Application.cpp:330
