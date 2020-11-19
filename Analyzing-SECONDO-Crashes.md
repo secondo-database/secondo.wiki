@@ -132,6 +132,83 @@ main at MainTTY.cpp:164
 _start at ??:?
 ```
 
+## Decode the stacktrace manually
+In certain situations (e.g., when working with the Distributed Algebra and SECONDO workers), only the default stacktrace is contained in the logfile. This stacktrace needs to be decoded manually by the `addr2line` tool and a possible `binary relocation` has to be subtracted first (see the output of the stacktrace). SECONDO ships with the helper script `bin/decode_stacktrace.sh` to ease the calculation and the decoding of the stacktrace. 
+
+**Important:** This only works when the SECONDO binary on the used system is equal to the binary of the crashed SECONDO. Otherwise, the addresses are different in the binary, and wrong line numbers are displayed.
+
+To use the tool, copy the stacktrace into a textfile and start the script with the filename as a parameter (e.g., `./decode_stacktrace.sh stacktrace.txt`). Please ensure that a possible `Binary relocation:` is contained in the stacktrace file.
+
+```
+###
+# The stacktrace file
+###
+
+$ cat stacktrace.txt 
+
+Binary relocation: 0x55a0eaea6000
+
+./SecondoBDB(_ZN7WinUnix10stacktraceEPKcS1_S1_+0x74)[0x55a0ec18bdc6]
+./SecondoBDB(_ZN11Application20AbortOnSignalHandlerEi+0x107)[0x55a0ec18316d]
+/lib/x86_64-linux-gnu/libc.so.6(+0x3efd0)[0x7f0df2aacfd0]
+./SecondoBDB(_ZN9auxiliary14FaultLocalInfoILNS_9CrashTypeE0EE12forwardTupleEv+0x4f)[0x55a0ed25c20b]
+./SecondoBDB(_ZN9auxiliary11InjectFaultILNS_9CrashTypeE0EEEiP4WordRS2_iS4_Pv+0xfe)[0x55a0ed25bee4]
+./SecondoBDB(_ZN14QueryProcessor4EvalEPvR4Wordi+0xe33)[0x55a0ec1b8a8f]
+./SecondoBDB(_ZN14QueryProcessor7RequestEPvR4Word+0x62)[0x55a0ec1b91e8]
+./SecondoBDB(_Z12TCountStreamP4WordRS_iS1_Pv+0xcf)[0x55a0ec320026]
+./SecondoBDB(_ZN14QueryProcessor4EvalEPvR4Wordi+0xe33)[0x55a0ec1b8a8f]
+./SecondoBDB(_ZN14QueryProcessor5EvalPEPvR4Wordi+0xea)[0x55a0ec1b784e]
+./SecondoBDB(_ZN19SecondoInterfaceTTY13Command_QueryEmRmRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb+0x3cc)[0x55a0ec0e281e]
+./SecondoBDB(_ZN19SecondoInterfaceTTY7SecondoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmibbRmRiS9_RS5_S7_b+0x5100)[0x55a0ec0dec6a]
+./SecondoBDB(_ZN10SecondoTTY11CallSecondoEv+0x34f)[0x55a0ec139caf]
+./SecondoBDB(_ZN10SecondoTTY12CallSecondo2Ev+0x2c)[0x55a0ec13a074]
+./SecondoBDB(_ZN10SecondoTTY14ProcessCommandEv+0x75c)[0x55a0ec1390a0]
+./SecondoBDB(_ZN10SecondoTTY15ProcessCommandsEbb+0x9d)[0x55a0ec139681]
+./SecondoBDB(_ZN10SecondoTTY7ExecuteEv+0x3d3)[0x55a0ec13a5d1]
+./SecondoBDB(_Z14SecondoTTYModeRK12TTYParameter+0x2cf)[0x55a0ec13acd9]
+./SecondoBDB(main+0x1f6)[0x55a0ec136c66]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xe7)[0x7f0df2a8fb97]
+./SecondoBDB(_start+0x2a)[0x55a0ec0d665a]
+
+###
+# Decode the stacktrace
+###
+
+$ ./decode_stacktrace.sh stacktrace.txt
+
+========
+ Trying to decode the stacktrace...
+========
+
+
+Executing: addr2line --demangle=auto -p -fs -e SecondoBDB 0x12E5DC6 0x12DD16D 0x296D07C06FD0 0x23B620B 0x23B5EE4 0x1312A8F 0x13131E8 0x147A026 0x1312A8F 0x131184E 0x123C81E 0x1238C6A 0x1293CAF 0x1294074 0x12930A0 0x1293681 0x12945D1 0x1294CD9 0x1290C66 0x296D07BE9B97 0x123065A
+
+
+
+
+WinUnix::stacktrace(char const*, char const*, char const*) at WinUnix.cpp:247
+Application::AbortOnSignalHandler(int) at Application.cpp:330
+?? ??:0
+auxiliary::FaultLocalInfo<(auxiliary::CrashType)0>::forwardTuple() at AuxiliaryAlgebra.cpp:376
+int auxiliary::InjectFault<(auxiliary::CrashType)0>(Word*, Word&, int, Word&, void*) at AuxiliaryAlgebra.cpp:421
+QueryProcessor::Eval(void*, Word&, int) at QueryProcessor.cpp:4491
+QueryProcessor::Request(void*, Word&) at QueryProcessor.cpp:4691
+TCountStream(Word*, Word&, int, Word&, void*) at RelationAlgebra.cpp:2096
+QueryProcessor::Eval(void*, Word&, int) at QueryProcessor.cpp:4491
+QueryProcessor::EvalP(void*, Word&, int) at QueryProcessor.cpp:4151
+SecondoInterfaceTTY::Command_Query(unsigned long, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool) at SecondoInterfaceTTY.cpp:1917
+SecondoInterfaceTTY::Secondo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int, bool, bool, unsigned long&, int&, int&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) at SecondoInterfaceTTY.cpp:1555
+SecondoTTY::CallSecondo() at SecondoTTY.cpp:577 (discriminator 2)
+SecondoTTY::CallSecondo2() at SecondoTTY.cpp:629
+SecondoTTY::ProcessCommand() at SecondoTTY.cpp:423
+SecondoTTY::ProcessCommands(bool, bool) at SecondoTTY.cpp:481
+SecondoTTY::Execute() at SecondoTTY.cpp:721
+SecondoTTYMode(TTYParameter const&) at SecondoTTY.cpp:880
+main at MainTTY.cpp:164
+?? ??:0
+_start at ??:?
+```
+
 # Using Valgrind
 
 [Valgrind](https://valgrind.org/) is a tool to profile and debug C and C++ software. It allows us to detect memory leaks and also shows debug data when software crashes. SECONDO automatically calls Valgrind when the option `--valgrind` is provided. A drawback is that Valgrind performs many checks, which causes some overhead during the execution of SECONDO and significantly slows down the execution.
