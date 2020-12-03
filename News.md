@@ -1,3 +1,7 @@
+## 03.12.2020 - Website is available on GitHub
+
+The website of the project is now available on [https://secondo-database.github.io/](https://secondo-database.github.io/).
+
 ## 15.11.2020 - macOS 11 Big Sur - SECONDO SDK Available
 
 A SDK for macOS 11 (Big Sur) is now [available](http://dna.fernuni-hagen.de/Secondo.html/files/Installation/Mac/Bigsur-Installation-Guide.html) for download.
