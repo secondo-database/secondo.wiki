@@ -337,7 +337,7 @@ GDB provides a lot of [useful commands](https://sourceware.org/gdb/current/onlin
 
 macOS uses a slightly different toolchain for debugging software. To debug SECONDO on macOS, we recommend starting SECONDO directly in the [low-level debugger (lldb)](http://lldb.llvm.org/use/tutorial.html). A crash is captured and handled by the debugger automatically, and a readable stacktrace can be generated. 
 
-To start SECONDO in the lldb, execute the command `lldb ./SecondoBDB` in the `bin` directory of SECONDO. After the debugger is running, the path to prolog needs to be provided. This can be done by executing `env LD_LIBRARY_PATH="/Applications/SWI-Prolog.app/Contents/Frameworks"`. As the last step, `run` needs to be executed to start SECONDO. 
+To start SECONDO in the lldb, please execute the command `lldb ./SecondoBDB` in the `bin` directory of SECONDO. After the debugger is running, the path to prolog needs to be provided. This can be done by executing `env LD_LIBRARY_PATH="/Applications/SWI-Prolog.app/Contents/Frameworks"`. As the last step, `run` needs to be executed to start SECONDO. 
 
 In the following example, SECONDO is started in the debugger, and a query containing the `faultcrash` operator is executed:
 
