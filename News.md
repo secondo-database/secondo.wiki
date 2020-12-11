@@ -1,3 +1,7 @@
+## 11.12.2020 - New article about debugging SECONDO on macOS
+
+A new article about the debugging of SECONDO on macOS is [available](https://github.com/secondo-database/secondo/wiki/Analyzing-SECONDO-Crashes#using-the-low-level-debugger-lldb-on-macos).
+
 ## 03.12.2020 - Website is available on GitHub
 
 The website of the project is now available on [https://secondo-database.github.io/](https://secondo-database.github.io/).
