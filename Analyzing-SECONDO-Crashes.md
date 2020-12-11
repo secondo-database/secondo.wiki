@@ -339,7 +339,7 @@ macOS uses a slightly different toolchain for debugging software. To debug SECON
 
 To start SECONDO in the lldb, execute the command `lldb ./SecondoBDB` in the `bin` directory of SECONDO. After the debugger is running, the path to prolog needs to be provided. This can be done by executing `env LD_LIBRARY_PATH="/Applications/SWI-Prolog.app/Contents/Frameworks"`. As the last step, `run` needs to be executed to start SECONDO. 
 
-In the following example, a query with the `faultcrash` operator is executed:
+In the following example, SECONDO is started in the debugger, and a query containing the `faultcrash` operator is executed:
 
 ```bash
 $ lldb ./SecondoBDB
