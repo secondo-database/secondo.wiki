@@ -267,7 +267,7 @@ Valgrind produces a more clean stacktrace with line numbers. The stack can be re
 This stacktrace contains more or less the same entries as the stacktrace of the last example. The `AbortOnSignalHandler` of the class `Application` was called before the application crashes. Before that, the forwardTuple method of the class `auxiliary` was executed. This method can be found in the file `AuxiliaryAlgebra.cpp` in line 373. 
 
 
-# Using the GNU Debugger (GDB) and Core Dumps (Linux)
+# Using the GNU Debugger (GDB) and Core Dumps on Linux
 To overcome the slowdown that Valgrind introduces, the [GNU debugger](https://www.gnu.org/software/gdb/) can be used together with [core dumps](https://en.wikipedia.org/wiki/Core_dump). Core dumps are generated on Unix systems after a software crashes. The core dumps contain the memory image of the crashed software; the call stack is a part of this memory image. To save disk space, most Unix systems don't generate core dumps per default. To store these files on disk, the command `ulimit -c unlimited` has to be executed. This sets the maximal the size of core dumps `-c` to an `unlimited` amount of bytes. After the command is called, the core dumps of all programs that are started from this shell are written to disk. 
 
 ```
@@ -304,7 +304,7 @@ Program terminated with signal SIGILL, Arithmetic exception.
 
 After the core dump has been processed by `gdb`, two important information can be seen: (1) the method `forwardTuple` is shown together with the file and line number `AuxiliaryAlgebra.cpp:376` that has caused the crash, and (2) the line of code that has caused the crash (`__builtin_trap();`) is also shown. This line executes a illegal instruction, which crashes SECONDO. 
 
-GDB provides a lot of [useful commands](https://sourceware.org/gdb/current/onlinedocs/gdb/index.html). For example, the command `bt` (short for back trace) dumps the complete stack trace. 
+GDB provides a lot of [useful commands](https://sourceware.org/gdb/current/onlinedocs/gdb/index.html). For example, the command `bt` (short for back trace) dumps the complete stacktrace. 
 
 ```
 (gdb) bt
@@ -331,3 +331,72 @@ GDB provides a lot of [useful commands](https://sourceware.org/gdb/current/onlin
 ```
 
 **Note:** Don't forget to delete the core file after the examination of the crash is done. This saves space and allows SECONDO to generate a new core dump on the next crash. If the core file is not generated on a Linux system, have a look at the file `/proc/sys/kernel/core_pattern` (e.g., `cat /proc/sys/kernel/core_pattern`). Some Linux distributions write the core dumps to other directories, append the process id (i.e., `core.12345`), or forward the core dumps to a crash handler software. 
+
+
+# Using the low-level debugger (lldb) on macOS
+
+macOS uses a slightly different toolchain for analyzing crashes. To debug SECONDO on macOS, we recommend starting SECONDO directly in the [low-level debugger (lldb)](http://lldb.llvm.org/use/tutorial.html). A crash is captured and handled by the debugger automatically, and a readable stacktrace can be generated. 
+
+To start SECONDO in the lldb, execute the command `lldb ./SecondoBDB` in the `bin` directory of SECONDO. After the debugger is running, the path to prolog needs to be provided. This can be done by executing `env LD_LIBRARY_PATH="/Applications/SWI-Prolog.app/Contents/Frameworks"`. As the last step, `run` needs to be executed to start SECONDO. 
+
+In the following example, a query with the `faultcrash` operator is executed:
+
+```bash
+$ lldb ./SecondoBDB
+(lldb) target create "./SecondoBDB"
+Current executable set to '/Users/kristofnidzwetzki/secondo/bin/SecondoBDB' (x86_64).
+
+(lldb) env LD_LIBRARY_PATH="/Applications/SWI-Prolog.app/Contents/Frameworks"                                                               
+
+(lldb) run
+
+[...]
+
+Secondo => query plz feed faultcrash[100] count;
+command 
+'query plz feed faultcrash[100] count'
+started at: Fri Dec 11 12:09:19 2020
+
+noMemoryOperators = 0
+perOperator = 0
+
+Process 33348 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_INSTRUCTION (code=EXC_I386_INVOP, subcode=0x0)
+    frame #0: 0x00000001018bbef2 SecondoBDB`auxiliary::FaultLocalInfo<(auxiliary::CrashType)0>::forwardTuple(this=0x0000000107235bf0) at AuxiliaryAlgebra.cpp:372:14
+   369 	      int randValue = rand();
+   370 	      if(randValue % crashAfter == 0) {
+   371 	          if(crashType == CRASH) {
+-> 372 	             __builtin_trap();
+   373 	             exit(1);
+   374 	          } else {
+   375 	             // Loop forever! 
+Target 0: (SecondoBDB) stopped.
+``` 
+
+It can be seen that the resulting crash is captured by the debugger. The operation that caused the crash is marked with a `->`. In this example, this is line 372 in the file `AuxiliaryAlgebra.cpp`. 
+
+By typing in `bt` (short for back trace), a full stacktrace can be generated. lldb provides almost the same commands as gdb. More information about the differences can be found [here](http://lldb.llvm.org/use/map.html).
+
+```bash
+(lldb) bt
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_INSTRUCTION (code=EXC_I386_INVOP, subcode=0x0)
+  * frame #0: 0x00000001018bbef2 SecondoBDB`auxiliary::FaultLocalInfo<(auxiliary::CrashType)0>::forwardTuple(this=0x000000010756a900) at AuxiliaryAlgebra.cpp:372:14
+    frame #1: 0x00000001018b8dc7 SecondoBDB`int auxiliary::InjectFault<(auxiliary::CrashType)0>(args=0x0000000109852e40, result=0x00007ffeefbfb4e0, message=2, local=0x0000000109853808, s=0x0000000109852e00) at AuxiliaryAlgebra.cpp:415:13
+    frame #2: 0x000000010016d95f SecondoBDB`QueryProcessor::Eval(this=0x000000010746c820, node=0x0000000109852e00, result=0x00007ffeefbfb4e0, message=2) at QueryProcessor.cpp:4492:29
+    frame #3: 0x000000010016f5b2 SecondoBDB`QueryProcessor::Request(this=0x000000010746c820, s=0x0000000109852e00, result=0x00007ffeefbfb4e0) at QueryProcessor.cpp:4689:3
+    frame #4: 0x0000000100316321 SecondoBDB`TCountStream(args=0x0000000109810640, result=0x00007ffeefbfbb20, message=1, local=0x0000000109811008, s=0x0000000109810600) at RelationAlgebra.cpp:2095:11
+    frame #5: 0x000000010016d95f SecondoBDB`QueryProcessor::Eval(this=0x000000010746c820, node=0x0000000109810600, result=0x00007ffeefbfbb20, message=1) at QueryProcessor.cpp:4492:29
+    frame #6: 0x000000010016c91d SecondoBDB`QueryProcessor::EvalP(this=0x000000010746c820, node=0x0000000109810600, result=0x00007ffeefbfbb20, message=1) at QueryProcessor.cpp:4143:5
+    frame #7: 0x0000000100012b0b SecondoBDB`SecondoInterfaceTTY::Command_Query(this=0x0000000107582190, list=5, resultList=0x00007ffeefbfe0e0, errorMessage="", autoTransaction=true) at SecondoInterfaceTTY.cpp:1915:11
+    frame #8: 0x000000010000d0ce SecondoBDB`SecondoInterfaceTTY::Secondo(this=0x0000000107582190, commandText="query plz feed faultcrash[100] count", commandLE=0, commandLevel=1, commandAsText=false, resultAsText=false, resultList=0x00007ffeefbfe0e0, errorCode=0x0000000107580ab0, errorPos=0x00007ffeefbfe0f4, errorMessage="", resultFileName="SecondoResult", isApplicationLevelCommand=true) at SecondoInterfaceTTY.cpp:1555:19
+    frame #9: 0x000000010008ac1a SecondoBDB`SecondoTTY::CallSecondo(this=0x0000000107580910) at SecondoTTY.cpp:577:9
+    frame #10: 0x0000000100089f5c SecondoBDB`SecondoTTY::CallSecondo2(this=0x0000000107580910) at SecondoTTY.cpp:629:12
+    frame #11: 0x0000000100089c26 SecondoBDB`SecondoTTY::ProcessCommand(this=0x0000000107580910) at SecondoTTY.cpp:422:5
+    frame #12: 0x0000000100088bf6 SecondoBDB`SecondoTTY::ProcessCommands(this=0x0000000107580910, stopOnError=false, isPD=false) at SecondoTTY.cpp:481:15
+    frame #13: 0x000000010008b523 SecondoBDB`SecondoTTY::Execute(this=0x0000000107580910) at SecondoTTY.cpp:721:7
+    frame #14: 0x000000010008be9a SecondoBDB`SecondoTTYMode(tp=0x00007ffeefbfeef8) at SecondoTTY.cpp:880:24
+    frame #15: 0x00000001000851cd SecondoBDB`main(argc=1, argv=0x00007ffeefbff050) at MainTTY.cpp:164:10
+    frame #16: 0x00007fff2035d631 libdyld.dylib`start + 1
+(lldb) quit
+Quitting LLDB will kill one or more processes. Do you really want to proceed: [Y/n] y
+``` 
