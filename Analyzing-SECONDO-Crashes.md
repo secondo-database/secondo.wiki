@@ -373,7 +373,7 @@ Process 33348 stopped
 Target 0: (SecondoBDB) stopped.
 ``` 
 
-It can be seen that the resulting crash is captured by the debugger. The operation that caused the crash is marked with a `->`. In this example, this is line 372 in the file `AuxiliaryAlgebra.cpp`. 
+It can be seen that the resulting crash is captured and handled by the debugger. The operation that caused the crash is marked with a `->`. In this example, this is line 372 in the file `AuxiliaryAlgebra.cpp`. 
 
 By typing in `bt` (short for back trace), a full stacktrace can be generated. lldb provides almost the same commands as gdb. More information about the differences can be found [here](http://lldb.llvm.org/use/map.html).
 
