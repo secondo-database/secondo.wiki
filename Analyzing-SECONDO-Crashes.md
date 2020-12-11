@@ -1,5 +1,13 @@
 This page describes how a crash of SECONDO can be analyzed. For the demonstration of a crash, the `faultcrash` operator is used, which is part of the `AuxiliaryAlgebra`. This operator forwards a stream of tuples and crashes the system with a certain probability. This operator is primarily used in SECONDO to demonstrate the error recovery capability of the distributed algebras. For example, the query `query plz feed faultcrash[100] count` crashes the system with a probability of (1/100) = 1% per processed tuple.
 
+## Table of Contents  
+* [Automatically Generated Stacktrace](#automatically-generated-stacktrace)  
+* [Decode the Stacktrace Manually](#decode-the-stacktrace-manually)
+* [Using Valgrind](#using-valgrind)
+* [Using the GNU Debugger (GDB) and Core Dumps on Linux](#using-the-gnu-debugger-gdb-and-core-dumps-on-linux)
+* [Using the low-level debugger (lldb) on macOS](#using-the-low-level-debugger-lldb-on-macos)
+
+
 # Automatically Generated Stacktrace
 
 After SECONDO has crashed, a signal handler is called, which tries to dump the current stack. To be more precise: in `Tools/Utilities/Application.cpp`, a signal handler is defined and called on [signals](https://en.wikipedia.org/wiki/Signal_(IPC)#POSIX_signals) like `SIGINT`, `SIGTERM`, or `SIGFPE`. 
@@ -268,6 +276,7 @@ This stacktrace contains more or less the same entries as the stacktrace of the 
 
 
 # Using the GNU Debugger (GDB) and Core Dumps on Linux
+
 To overcome the slowdown that Valgrind introduces, the [GNU debugger](https://www.gnu.org/software/gdb/) can be used together with [core dumps](https://en.wikipedia.org/wiki/Core_dump). Core dumps are generated on Unix systems after a software crashes. The core dumps contain the memory image of the crashed software; the call stack is a part of this memory image. To save disk space, most Unix systems don't generate core dumps per default. To store these files on disk, the command `ulimit -c unlimited` has to be executed. This sets the maximal the size of core dumps `-c` to an `unlimited` amount of bytes. After the command is called, the core dumps of all programs that are started from this shell are written to disk. 
 
 ```
