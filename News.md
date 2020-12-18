@@ -1,3 +1,7 @@
+## 18.12.2020 - SECONDO source code available on Github
+
+The SECONDO source code is available on [Github](https://github.com/secondo-database/secondo). The repository is currently a read-only mirror of the CVS repository. In 2021 we plan to retire CVS and switch completely to this repository.
+
 ## 11.12.2020 - New article about debugging SECONDO on macOS
 
 A new article about the debugging of SECONDO on macOS is [available](https://github.com/secondo-database/secondo/wiki/Analyzing-SECONDO-Crashes#using-the-low-level-debugger-lldb-on-macos).
