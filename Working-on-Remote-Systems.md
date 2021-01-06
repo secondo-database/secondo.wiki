@@ -10,6 +10,8 @@ Host *
     ServerAliveInterval 60
 ```
 
+The setting will send a keep-alive packet every 60 seconds. If the connection is terminated earlier, please reduce the setting to a lower value (e.g., 15).
+
 Using screen to Execute SECONDO
 == 
 
