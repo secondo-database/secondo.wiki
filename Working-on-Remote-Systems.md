@@ -3,14 +3,14 @@ This page contains tips for the execution of long-running queries in SECONDO on 
 Enabling the 'ServerAliveInterval' in the SSH Client
 == 
 
-IP Gateways (such as firewalls) can terminate idle TCP connections after some time. To prevent a TCP connection from becoming idle, the SSH can send some keep-alive packages in the background on the TCP connection automatically. To enable the feature, add the following lines to your SSH client configuration (e.g., `/etc/ssh/ssh_config` or `~/.ssh/ssh_config`, please note this is a setting for the _SSH client_ `ssh_config` **not** for the _SSH server_ `sshd_config`):
+IP Gateways (such as firewalls) can terminate idle TCP connections after some time. To prevent a TCP connection from becoming idle, the SSH can send some keep-alive packages in the background on the TCP connection automatically. To enable the feature, add the following lines to your SSH client configuration (e.g., `/etc/ssh/ssh_config` or `~/.ssh/ssh_config`):
 
 ```
 Host *
     ServerAliveInterval 60
 ```
 
-The setting will send a keep-alive packet every 60 seconds. If the connection is terminated earlier, please reduce the setting to a lower value (e.g., 15).
+The setting will send a keep-alive packet every 60 seconds. If the connection is terminated earlier, please reduce the setting to a lower value (e.g., 15). Please note this is a setting for the _SSH client_ `ssh_config` **not** for the _SSH server_ `sshd_config`.
 
 Using screen to Execute SECONDO
 == 
