@@ -28,6 +28,6 @@ $ ./SecondoTTYBDB
 
 # You can now detach from the SECONDO session by pressing CTRL-a and d (press CTRL-a first, then press d)
 
-# Reattach to the previously opened screen session (this can also be done from another SSH session if the connection was lost)
+# Re-attach to the previously opened screen session (this can also be done from another SSH session if the connection was lost)
 $ screen -x
 ```
