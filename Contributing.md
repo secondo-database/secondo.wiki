@@ -9,7 +9,7 @@ Contributing when you have write access to the SECONDO project
 
 * **Checkout the repository** with `git clone https://github.com/secondo-database/secondo.git`. This command will create a folder named `secondo` in the current directory, which contains the source code of the SECONDO project. The command is only needed if you don't have already a copy of the repository on your local computer. From now on, you can update your local copy of the repository, as shown in the next step. The command does the same as `cvs checkout`. 
 
-* **Update the repository** with `git pull`. This command fetches the changes from GitHub and updates the local repository. This command does the same as `cvs update. 
+* **Update the repository** with `git pull`. This command fetches the changes from GitHub and updates the local repository. This command does the same as `cvs update`. 
 
 * **Make your changes and commit the changes**: After you have complete your changes, you can review the changes files with the comment `git status`. To commit the changes, you need to add them to the current commit via `git add <file>`. In contrast to CVS, this command is needed for all changed files (by using cvs, only files that are newly created need to be added). Now you can create a commit via `git commit`, as in `cvs commit` your default editor opens, and you can type in a commit message. Now the commit is created in your local copy of the repository. The commit needs to be pushed to the repository at GitHub; this is done by calling `git push`. 
 
