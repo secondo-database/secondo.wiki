@@ -9,3 +9,5 @@ The following sub-pages do exist at the moment:
 * [Analyzing SECONDO Crashes](https://github.com/secondo-database/secondo/wiki/Analyzing-SECONDO-Crashes)
 
 * [Working on Remote Systems](https://github.com/secondo-database/secondo/wiki/Working-on-Remote-Systems)
+
+* [Contributing](https://github.com/secondo-database/secondo/wiki/Contributing)
