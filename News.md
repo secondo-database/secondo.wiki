@@ -1,3 +1,7 @@
+## 20.01.2021 - Ubuntu 20.10 is Supported
+
+We are happy to announce, that Ubuntu 20.10 is now supported by SECONDO. The source code can now be build by _gcc 10_ and _SWI-Prolog 8.2_ is supported. 
+
 ## 18.12.2020 - SECONDO source code available on Github
 
 The SECONDO source code is available on [Github](https://github.com/secondo-database/secondo). The repository is currently a read-only mirror of the CVS repository. In 2021 we plan to retire CVS and switch completely to this repository.
