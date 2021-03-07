@@ -1,3 +1,16 @@
+## A operation in SECONDO is slow, how can I investigate this?
+
+You can use a profiler like [callgrind](https://valgrind.org/docs/manual/cl-manual.html) to investigate the problem.
+
+```
+In one shell, execute ```watch "callgrind_control -b"```
+
+In another shell execute ```./SecondoTTYBDB --profile```
+
+You will now see in the first shell the current stack trace of SECONDO while it is running. Execute the slow operation and have a look at the stack trace, and you see in which operations the CPU time is spent. 
+
+After you have finished your operation and you have quit SECONDO, a file named `callgrind.out.<pid>` is written into the current directory. The file is containing the stack trace of the This file can be analyzed by executing `callgrind_annotate <filename>`. 
+
 ## E_SMI_BDB sysErrCode=12 Cannot allocate memory
 
 ```
