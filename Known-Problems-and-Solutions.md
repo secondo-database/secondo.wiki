@@ -2,7 +2,7 @@
 
 You can use a profiler like [callgrind](https://valgrind.org/docs/manual/cl-manual.html) to investigate the problem.
 
-In one shell, execute ```watch "callgrind_control -b"```
+In one shell, execute ```watch "callgrind_control -e -b"```
 
 In another shell execute ```./SecondoTTYBDB --profile```
 
