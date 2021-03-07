@@ -1,4 +1,4 @@
-## A operation in SECONDO is slow, how can I investigate this?
+## An operation in SECONDO is slow. How can I investigate this?
 
 You can use a profiler like [callgrind](https://valgrind.org/docs/manual/cl-manual.html) to investigate the problem.
 
