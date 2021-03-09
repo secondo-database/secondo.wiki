@@ -1,3 +1,7 @@
+## 10.03.2021 - M1 (ARM64) Based Apple Computer are now a supported platform
+
+SECONDO now supports Apple Computer with an M1 (ARM64) CPU as platform. See the new [Install Guide](https://secondo-database.github.io/files/Installation/Mac/Bigsur-Installation-Guide-M1.html). Please note that no manual download of the BerkeleyDB or SWI-Prolog is required anymore. All dependencies are now managed by Homebrew.
+
 ## 20.01.2021 - Ubuntu 20.10 is Supported
 
 We are happy to announce, that Ubuntu 20.10 is now supported by SECONDO. The source code can now be build by _gcc 10_ and _SWI-Prolog 8.2_ is supported. 
