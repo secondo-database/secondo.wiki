@@ -10,6 +10,10 @@ You will now see in the first shell the current stack trace of SECONDO while it 
 
 After you have finished your operation and you have quit SECONDO, a file named `callgrind.out.<pid>` is written into the current directory. The file is containing the stack trace of the This file can be analyzed by executing `callgrind_annotate <filename>`. 
 
+## ld: [...] building for macOS-arm64 but attempting to link with file built for macOS-x86_64
+
+It seems you are using a Mac with a ARM-based CPU. Your SECONDO-SDK was build on an Intel CPU. Please delete your old SECONDO-SDK (e.g., `rm ~/secondo-sdk`) and reinstall the latest SECONDO-SDK. Please also re-install your BerkeleyDB installation.
+
 ## E_SMI_BDB sysErrCode=12 Cannot allocate memory
 
 ```
