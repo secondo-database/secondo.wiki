@@ -2,6 +2,10 @@
 
 The current version of SECONDO supports the parallelization of the building process (e.g., `make -j 32`). This allows to build SECONDO much faster. We measured a building time of 13 minutes (parallel) vs. 71 minutes (sequential) on our test system.
 
+## 01.08.2021 - Debian 11 is Supported
+
+We are happy to announce that Debian 11 is now supported by SECONDO. 
+
 ## 10.03.2021 - M1 (ARM64) Based Apple Computer are now a supported platform
 
 SECONDO now supports Apple Computer with an M1 (ARM64) CPU as platform. See the new [Install Guide](https://secondo-database.github.io/files/Installation/Mac/Bigsur-Installation-Guide-M1.html) for more information. Please note that no manual download of the BerkeleyDB or SWI-Prolog is required anymore. All dependencies on macOS are now managed by Homebrew.
