@@ -1,4 +1,8 @@
-## 23.08.2021 - Parallel Building
+## 03.09.2021 - SECONDO 4.3.0 released
+
+We are happy no announce the release of SECONDO 4.3.0. See the [changelog](https://secondo-database.github.io/content_sources.html) for more information.
+
+## 23.08.2021 - Parallel building
 
 The current version of SECONDO supports the parallelization of the building process (e.g., `make -j 32`). This allows to build SECONDO much faster. We measured a building time of 13 minutes (parallel) vs. 71 minutes (sequential) on our test system.
 
