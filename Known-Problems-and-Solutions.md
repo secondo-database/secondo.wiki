@@ -71,10 +71,6 @@ make
 
 The _GNOME XML library_ was not found on the system. Please install the library and the needed development files on the system. On Debian/Ubuntu based systems, this can be done be executing `apt-get install libxml2-dev`.
 
-## Compile warning '*.dep: No such file or directory'
-
-This message was shown when the dependency files could not be loaded by `make`. This happens when the code is complied for the first time or a `make clean` was performed. This warning can be ignored and is also fixed in the current development version.
-
 ## Crashes in the Distributed Algebra
 
 ```
@@ -126,3 +122,26 @@ See `makefile.algebras` in the secondo folder:
 3) `touch $(grep -l "THREAD_SAFE" $(find -iname "*.h" -o -iname "*.cpp"))`
 4) `make`
 5) Turn on the Monitors again and redo your distribution command.
+
+## How to run checkpd in git as a pre-commit check
+Commits on Github are tested asynchronously by `checkpd`. Due to the asynchronous execution, it may take some time before an error is reported. To execute `checkpd` locally before a commit is made, create the file .git/hooks/pre-commit with the following content and make this file executable (`chmod +x .git/hooks/pre-commit`):
+
+```bash
+#!/bin/sh
+
+set -e
+
+# Try to execute checkpd locally
+checkpd="$SECONDO_BUILD_DIR/Tools/pd/checkpd"
+if [ -x $checkpd ]; then
+   changed=$(git diff --cached --name-only --diff-filter=ACM)
+
+   for filename in $changed; do
+     if [[ $filename == *.h ]] || [[ $filename == *.hpp ]] || [[ $filename == *.c ]] || [[ $filename == *.cpp ]]; then
+        echo Running checkpd for $filename
+        $checkpd --verystrong $filename
+     fi
+   done
+
+fi
+```
