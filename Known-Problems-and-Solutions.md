@@ -37,19 +37,6 @@ MaxLockObjects=5000
 
 In most cases the values for `MaxLocks` and `MaxLockObjects` needs to be increased.
 
-
-## Readline Support (History) is not available
-
-SECONDO contains a history function (arrow up and down, search for history entries). This function is only available if SECONDO was complied with readline support. To check if the readline support is available on your system, please execute `export | grep readline`. If `readline` is set to false, change this value in your `.secondorc`, open a new shell and execute:
-
-```shell
-cd $SECONDO_BUILD_DIR
-cd UserInterfaces
-make clean
-cd ..
-make
-```
-
 ## Compile error 'syntax error, unexpected string, expecting =' in *.y files
 
 This error indicates, that you are using an outdated version of Bison. Please ensure that you have updated your [project dependencies](https://secondo-database.github.io/content_install.html). At least Bison 3.0.4 is required to build the project.
