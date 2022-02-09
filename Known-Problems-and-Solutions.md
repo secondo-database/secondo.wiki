@@ -114,7 +114,7 @@ See `makefile.algebras` in the secondo folder:
 Commits on Github are tested asynchronously by `checkpd`. Due to the asynchronous execution, it may take some time before an error is reported. To execute `checkpd` locally before a commit is made, create the file .git/hooks/pre-commit with the following content and make this file executable (`chmod +x .git/hooks/pre-commit`):
 
 ```bash
-#!/bin/sh
+#!/bin/bash
 
 set -e
 
