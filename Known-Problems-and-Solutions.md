@@ -124,7 +124,7 @@ if [ -x $checkpd ]; then
    changed=$(git diff --cached --name-only --diff-filter=ACM)
 
    for filename in $changed; do
-     if [[ $filename == *.h ]] || [[ $filename == *.hpp ]] || [[ $filename == *.c ]] || [[ $filename == *.cpp ]]; then
+     if [[ $filename == *.h ]] || [[ $filename == *.hpp ]] || [[ $filename == *.c ]] || [[ $filename == *.cpp ]] || [[ $filename == *.java ]] || [[ $filename == *.pl ]]; then
         echo Running checkpd for $filename
         $checkpd --verystrong $filename
      fi
