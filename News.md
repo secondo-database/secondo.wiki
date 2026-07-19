@@ -1,6 +1,6 @@
 ## 19.06.2026 - Stability Improvements
 
-During the last days, the network, process management, bdb stack of SECONDO was improved:
+During the last days, the network, process management, and BDB stack of SECONDO was improved:
 
 * **Support for newer distributions**
    * Ubuntu 26.04 is supported.
@@ -54,8 +54,8 @@ During the last days, the network, process management, bdb stack of SECONDO was 
    * Use `close_range` when possible to free parent fd's. Safes ~524288 syscalls/550ms CPU time per network connection.
 
 * **Misc**
-   * Introduce `SECONDO_NO_SIGNAL_HANDLERS` to be able to skip SECONDOs custom signal / crash handlers to get proper core dumps.
-   * Removed unused `readline` environment variable
+   * Introduce `SECONDO_NO_SIGNAL_HANDLERS` to be able to skip SECONDOs custom signal/crash handlers to get proper core dumps.
+   * Removed unused `readline` environment variable.
 
 ## 11.02.2022 - Development migrated to git/github
 
