@@ -1,4 +1,4 @@
-## 19.06.2026 - Stability Improvements
+## 19.06.2026 - Project Improvements
 
 During the last days, the network, process management, and BDB stack of SECONDO was improved:
 
