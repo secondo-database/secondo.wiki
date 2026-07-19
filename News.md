@@ -36,6 +36,7 @@ During the last days, the network, process management, bdb stack of SECONDO was 
         * Cursor leaks are fixed
         * Errors are propagated
         * Race conditions are eliminated
+        * Deadlocks on catalog access are removed by using the proper tx context
         * The BDB now refuses to start when not all components are initialized properly
         * ...
    * Network sockets are hardened
