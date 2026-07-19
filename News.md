@@ -48,6 +48,7 @@ During the last days, the network, process management, and BDB stack of SECONDO 
       * Errors are classified and a lot of potential 100% CPU spin loops in the error case are removed
    * The `SecondoRegistrar` now uses a modern `poll()` based infrastructure. Multiple clients can be served; one blocking client can no longer stall the entire connection handling.
    * The `SecondoMonitor` now monitors subprocesses - crashes are directly reported.
+   * Show log in the monitor now works and uses a bounded log buffer.
    * The `SecondoCheckpoint` checks now periodically for lock pressure; a lock shortage will be reported.
    * Subprocesses are properly terminated when their parent dies.
    * Shutdown logic now distributes signals properly to child processes and gives them a chance to terminate.
