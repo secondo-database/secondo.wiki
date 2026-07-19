@@ -50,7 +50,7 @@ During the last days, the network, process management, and BDB stack of SECONDO 
    * The `SecondoMonitor` now monitors subprocesses - crashes are directly reported.
    * Show log in the monitor now works and uses a bounded log buffer.
    * The `SecondoCheckpoint` checks now periodically for lock pressure; a lock shortage will be reported.
-   * Subprocesses are properly terminated when their parent dies.
+   * Subprocesses are properly terminated when their parent dies (e.g., CTRL+C cannot be used to terminate the monitor, all connections, and processes).
    * Shutdown logic now distributes signals properly to child processes and gives them a chance to terminate.
    * Use `sigaction` instead of `signal` to have a predictable contract.
    * Use `close_range` when possible to free parent fd's. Safes ~524288 syscalls/550ms CPU time per network connection.
