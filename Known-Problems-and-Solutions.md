@@ -56,62 +56,10 @@ make
 
 ## Compile error 'fatal error: libxml/xmlreader.h: No such file or directory'
 
-The _GNOME XML library_ was not found on the system. Please install the library and the needed development files on the system. On Debian/Ubuntu based systems, this can be done be executing `apt-get install libxml2-dev`.
-
-## Crashes in the Distributed Algebra
-
-```
-You are connected with a Secondo server.
-    error during creation of a relation from local file RoadsB2_28.bin
-    ErrorCode :2
-    ErrorMessage : Type map error for operator ffeed5!
-    ----------------------------------------------------------------------
-    Input:        (text)
-    ----------------------------------------------------------------------
-    Short:        (text)
-    ----------------------------------------------------------------------
-    Error Message(s):
-    ----------------------------------------------------------------------
-    Distributed2Algebra:                      could not extract filename from query
-
-    ----------------------------------------------------------------------
-
-    Secondo: Error in (query) expression.
-    Command :
-    let RoadsB2_28 =  '/home/userxy/secondo-databasesB/filetransfers/15865/RoadsB2_28.bin' ffeed5 consume  
-    error during creation of a relation from local file RoadsB2_1.bin
-    ErrorCode :2
-    ErrorMessage : Type map error for operator ffeed5!
-    ----------------------------------------------------------------------
-    Input:        (text)
-    ----------------------------------------------------------------------
-    Short:        (text)
-    ----------------------------------------------------------------------
-    Error Message(s): 
-    ----------------------------------------------------------------------
-    Distributed2Algebra:                      could not extract filename from query
-```
-
-If you receive these or similar error messages while distributing a relation, you probably did not execute the `touch` command during the configuration of the Distributed2 Algebra.
-
-See `makefile.algebras` in the secondo folder:
-
-```
-    #note if you want to enable thread save compilation the first time
-    #on your system, goto into Secondo's home directory and enter:
-    #touch $(grep -l "THREAD_SAFE" $(find -iname "*.h" -o -iname "*.cpp"))
-    #This esnures a recompilation of files depending on the
-    #THREAD_SAFE definition********
-```
-
-1) Turn off the monitors.
-2) Then switch to the secondo folder and execute:
-3) `touch $(grep -l "THREAD_SAFE" $(find -iname "*.h" -o -iname "*.cpp"))`
-4) `make`
-5) Turn on the Monitors again and redo your distribution command.
+The _GNOME XML library_ was not found on the system. Please install the library and the needed development files on the system. On Debian/Ubuntu based systems, this can be done by executing `apt-get install libxml2-dev`.
 
 ## How to run checkpd in git as a pre-commit check
-Commits on Github are tested asynchronously by `checkpd` and a _GitHub Action_. Due to the asynchronous execution, it may take some time before an error is reported. To execute `checkpd` locally before a commit is made, use the included _pre-commit check_. This check can be enabled by executing the command  `cp -av CM-Scripts/pre-commit .git/hooks/pre-commit` from the root directory of your git repository. 
+Commits on GitHub are tested asynchronously by `checkpd` and a _GitHub Action_. Due to the asynchronous execution, it may take some time before an error is reported. To execute `checkpd` locally before a commit is made, use the included _pre-commit check_. This check can be enabled by executing the command  `cp -av CM-Scripts/pre-commit .git/hooks/pre-commit` from the root directory of your git repository. 
 
 
 ## How to speed up the compilation process?
