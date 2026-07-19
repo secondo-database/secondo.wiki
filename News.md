@@ -11,8 +11,8 @@ During the last days, the network, process management, and BDB stack of SECONDO 
    * The Selftest for OS X is fixed and passes now.
    * Support for the Apple Silicon architecture was improved. BDB page sizes are now stable across different CPU architectures.
    * The Debian package building infrastructure has been renovated, and packages for Ubuntu 22.04/24.04/26.04 are available.
-   * The [installation instructions](https://secondo-database.github.io/content_install.html) are rewritten entirely.
    * New auto-detection script `$SECONDO_BUILD_DIR/CM-Scripts/secondo-detect.sh` to determine the environment automatically.
+   * The [installation instructions](https://secondo-database.github.io/content_install.html) are rewritten entirely.
 
 * **Improved build times**
    * Parallel `make -j ..` was repaired.
