@@ -60,9 +60,6 @@ During the last days, the network, process management, and BDB stack of SECONDO 
    * Removed unused `readline` environment variable.
    * `.deb` packages are now hosted by GitHub.
 
-## 03.09.2023 - SECONDO 4.4.0 released
-We are happy to announce the release of SECONDO 4.4.0. See the [changelog](https://secondo-database.github.io/content_sources.html) for more information.
-
 ## 11.02.2022 - Development migrated to git/github
 
 So far, SECONDO was developed in a self-hosted CVS repository. This project here was only a read-only mirror of the CVS repository. We have now completed the migration to git and this repository is used for the development.
