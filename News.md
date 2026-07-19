@@ -41,11 +41,11 @@ During the last days, the network, process management, and BDB stack of SECONDO 
         * The BDB now refuses to start when not all components are initialized properly
         * ...
    * Network sockets are hardened
-      * No lingering
-      * Keepalive set
-      * Return codes are honored
-      * Failing operations are retried properly if needed
-      * Errors are classified and a lot of potential 100% CPU spin loops in the error case are removed
+      * No lingering for faster server shutdowns
+      * Keepalive is set to detect gone clients
+      * OS Return codes are honored properly
+      * Failing operations are retried if needed
+      * Errors are classified, and a lot of potential 100% CPU spin loops in the error case are removed
    * The `SecondoRegistrar` now uses a modern `poll()` based infrastructure. Multiple clients can be served; one blocking client can no longer stall the entire connection handling.
    * The `SecondoMonitor` now monitors subprocesses - crashes are directly reported.
    * Show log in the monitor now works and uses a bounded log buffer.
