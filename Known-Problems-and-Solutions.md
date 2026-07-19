@@ -112,3 +112,14 @@ See `makefile.algebras` in the secondo folder:
 
 ## How to run checkpd in git as a pre-commit check
 Commits on Github are tested asynchronously by `checkpd` and a _GitHub Action_. Due to the asynchronous execution, it may take some time before an error is reported. To execute `checkpd` locally before a commit is made, use the included _pre-commit check_. This check can be enabled by executing the command  `cp -av CM-Scripts/pre-commit .git/hooks/pre-commit` from the root directory of your git repository. 
+
+
+## How to speed up the compilation process?
+You can use `ccache` to cache compilation units (even `make clean / make -j $(nproc)` is quite fast afterward. Simply add the following lines to your `.secondorc` file:
+
+```
+export SECONDO_CC="ccache gcc"
+export SECONDO_CPP="ccache g++"
+```
+
+The cache can be checked by running `ccache -s`.
