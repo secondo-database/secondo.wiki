@@ -54,8 +54,9 @@ During the last days, the network, process management, and BDB stack of SECONDO 
    * Use `close_range` when possible to free parent fd's. Safes ~524288 syscalls/550ms CPU time per network connection.
 
 * **Misc**
-   * Introduce `SECONDO_NO_SIGNAL_HANDLERS` to be able to skip SECONDOs custom signal/crash handlers to get proper core dumps.
+   * Introduce `SECONDO_NO_SIGNAL_HANDLERS` to be able to skip SECONDO's custom signal/crash handlers to get proper core dumps.
    * Removed unused `readline` environment variable.
+   * `.deb` packages are now hosted by GitHub.
 
 ## 11.02.2022 - Development migrated to git/github
 
